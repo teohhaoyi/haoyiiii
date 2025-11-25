@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriKids - Learn to Eat Smart!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Basic Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: #f4f8ff; 
+            color: #333;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: #5cb85c;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+        
+        /* Optional smooth scrolling for internal links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- Hero Section (Contains all main content) --- */
+        .hero {
+            background: linear-gradient(135deg, #a8e063 0%, #5cb85c 100%);
+            color: white;
+            padding: 80px 5% 40px 5%; 
+            text-align: center;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding-bottom: 40px; 
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        /* --- CTA Button (Link Style) --- */
+        .cta-button {
+            background-color: #ff9f43;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px #e78229;
+            transition: background-color 0.1s, transform 0.1s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: #e78229;
+            box-shadow: 0 2px #e78229;
+            transform: translateY(3px);
+        }
+        
+        /* --- General Content Sections --- */
+        .content-container {
+            padding: 0 5%; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Tabs Navigation (Styled to fit inside the Hero) --- */
+        #learn {
+            width: 90%; 
+            max-width: 1000px;
+            margin: 0 auto 10px auto; 
+        }
+
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 10px;
+            margin-bottom: 0; 
+            border-bottom: 3px solid #ffda79; 
+        }
+
+        .tab-button {
+            background-color: #a8e063; 
+            color: #333;
+            border: 1px solid #7ecc49;
+            border-bottom: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 8px 8px 0 0;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .tab-button.active {
+            background-color: white; 
+            color: #5cb85c;
+            border-color: white;
+            transform: translateY(2px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button:not(.active):hover {
+            background-color: #c0f089;
+        }
+
+        /* --- Tabs Content (Styled to fit inside the Hero) --- */
+        .tabs-content {
+            width: 90%; 
+            max-width: 1000px;
+            margin: 0 auto;
+            
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 10px 10px 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            color: #333; 
+        }
+        
+        .tab-pane {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap; 
+        }
+
+        .tab-pane-text {
+            flex: 2; 
+            min-width: 300px;
+        }
+        
+        .tab-pane-text h2 {
+            color: #ff9f43;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .tab-pane-text p, .tab-pane-text ul {
+            margin-bottom: 20px;
+        }
+        
+        .tab-image-container {
+            flex: 1; 
+            min-width: 250px;
+            max-width: 400px; 
+            text-align: center;
+        }
+
+        .responsive-img {
+            max-width: 100%; 
+            height: auto;    
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden {
+            display: none; 
+        }
+
+        /* --- Feedback Form Styling --- */
+        .feedback-form {
+            max-width: 600px;
+            margin-top: 20px;
+        }
+        .feedback-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #4a4a4a;
+        }
+
+        .feedback-form input[type="text"],
+        .feedback-form input[type="number"],
+        .feedback-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .feedback-form textarea {
+            resize: vertical;
+        }
+
+        .feedback-form .cta-button {
+            margin-top: 20px;
+            width: auto;
+            padding: 10px 20px;
+            font-size: 1em;
+        }
+
+        /* --- Footer (Professional Style) --- */
+        footer {
+            background-color: #333;
+            color: #aaa;
+            padding: 40px 5%;
+            margin-top: 40px;
+            border-top: 5px solid #5cb85c; 
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            /* === KEY CHANGE: Forces 3 columns when wide enough === */
+            width: calc(33.333% - 20px); /* 3 columns minus space for margin/gap */
+            min-width: 250px; /* Allows wrapping on smaller screens */
+            margin-bottom: 20px;
+            flex-grow: 1; /* Allows sections to take up available space */
+            padding: 10px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ff9f43; 
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #555;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🍎 NutriKids</div>
+        <nav></nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Become a **Nutrition Superstar**! ✨</h1>
+            <p>Ready to unlock your food power? Explore fun facts, games, and challenges to learn how to fuel your body with amazing food!</p>
+            <a href="#learn" class="cta-button">Dive Into Learning!</a> 
+        </div>
+        
+        <div id="learn" class="tabs-nav">
+            <button class="tab-button active" data-tab="about">Home</button> 
+            <button class="tab-button" data-tab="healthy">Good Food Fun</button>
+            <button class="tab-button" data-tab="groups">Food Groups Crew</button>
+            <button class="tab-button" data-tab="hydration">H2O Power</button>
+            <button class="tab-button" data-tab="vitamins">Vitamin Superheroes</button>
+            <button class="tab-button" data-tab="waste">Zero Waste Heroes</button>
+            <button class="tab-button" data-tab="feedback">Tell Us What You Think</button>
+        </div>
+
+        <div class="tabs-content">
+            
+            <div id="about" class="tab-pane">
+                <div class="tab-pane-text">
+                    <h2>Welcome to the NutriKids Adventure!</h2>
+                    <p>NutriKids is your ultimate interactive guide to healthy eating, specially crafted for curious young minds. We transform the science of nutrition into exciting games, colorful lessons, and simple challenges that you can do with your family. Our platform is all about empowering you to make smart food choices, understand where your food comes from, and feel fantastic every day.</p>
+
+                    <p>Eating well isn't just about avoiding "bad" food; it's about finding the balance and knowing what makes your body strong, your brain sharp, and your energy high! We use fun, memorable characters and stories to introduce complex topics like vitamins, food groups, and hydration. Parents and teachers, NutriKids is a fantastic, reliable resource to spark positive conversations about diet and wellness, designed to make learning engaging and non-judgemental. We cover everything from the journey of a vegetable from farm to table, to tips on reducing food waste and protecting the planet. Dive in and discover your inner Nutrition Superhero today!</p>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://oecdedutoday.com/wp-content/uploads/2020/10/Education-in-digital-age-happy-healthy-children.jpg" 
+                         alt="Happy kids learning about food and nutrition" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x300/e0f2f1/00796b?text=Image+Loading+Error'">
+                </div>
+            </div>
+            
+            <div id="healthy" class="tab-pane hidden">
+                <div class="tab-pane-text">
+                    <h2>Healthy vs. Sometimes Food 🥦🍩</h2>
+                    <p>Welcome to the "Good Food Fun" mission! The goal here is to understand the difference between **Everyday Foods** and **Sometimes Foods**. Everyday Foods are those nutrient-dense super-stars that you should eat regularly. These foods—like crunchy carrots, juicy apples, whole wheat bread, and lean chicken—provide the steady energy you need for playing, focusing at school, and growing strong bones and muscles. They are packed with fiber, essential vitamins, and minerals that help your body repair itself and fight off colds. Think of Everyday Foods as your main power source!</p>
+
+                    <p>On the other hand, **Sometimes Foods** (also known as treats) are high in added sugars, unhealthy fats, or salt, but low in the good stuff your body needs. Things like candy, sodas, and chips taste great, but they give you a quick burst of energy that fades fast, often leaving you tired afterwards. The key is balance! It's perfectly fine to enjoy a treat occasionally—maybe at a party or on a special weekend—but they shouldn't replace your Everyday Foods. Our challenge teaches you how to swap a less nutritious food for a better option. For instance, instead of reaching for potato chips, try air-popped popcorn or a handful of almonds. Instead of soda, try sparkling water with a slice of lemon. Making these small swaps often helps you feel the difference in your energy levels and concentration. By learning to fill your plate with the rainbow of Everyday Foods first, you ensure your body gets the best fuel to run at top speed!</p>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://islandhospital.com/wp-content/uploads/2024/05/Quarterquarterhalf.jpg" 
+                         alt="Healthy plate next to treats for comparison" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe0b2/e65100?text=Image+Loading+Error'">
+                </div>
+            </div>
+
+            <div id="groups" class="tab-pane hidden">
+                <div class="tab-pane-text">
+                    <h2>Meet the Food Group Crew! 🍞🥩🥛</h2>
+                    <p>Imagine your body is a powerful team, and each Food Group is a specialized player. You need all of them to win the game of health! The five main food groups work together to give you everything required for growth, energy, and maintenance. Understanding these groups is the secret to building a perfect plate at every meal.</p>
+
+                    <ul>
+                        <li>**Grains (The Builders):** This group includes bread, rice, pasta, oatmeal, and cereal. They are primarily your source of **carbohydrates**, which are the body's preferred source of energy. Choosing *whole grains* (like brown rice or whole-wheat bread) means you get more **fiber**, which helps keep your tummy happy and your energy stable.</li>
+                        <li>**Vegetables & Fruits (The Protectors):** These are packed with vitamins, minerals, and antioxidants—the ultimate defense system against sickness! Try to eat a variety of colors, because each color offers different benefits. Red tomatoes have one set of vitamins, while green spinach has another. Eating the rainbow is the best way to get all your protective nutrients!</li>
+                        <li>**Protein (The Muscle Makers):** This group includes meat, poultry, fish, eggs, nuts, seeds, and beans. Proteins are the essential building blocks for your muscles, skin, hair, and even your blood. They help you feel full longer and are critical for repairing tissues after you run and play hard.</li>
+                        <li>**Dairy (The Bone Strengtheners):** This group covers milk, yogurt, cheese, and fortified soy beverages. They are vital for **Calcium** and **Vitamin D**, which are necessary to build strong, healthy bones and teeth. If you can't have dairy, talk to your parents about fortified alternatives like almond or oat milk!</li>
+                    </ul>
+                    <p>A balanced meal should include at least three of these groups, making sure half your plate is filled with fruits and vegetables!</p>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2012/09/HEPJan2015.jpg" 
+                         alt="Visual representation of a balanced food plate" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe0b2/e65100?text=Image+Loading+Error'">
+                </div>
+            </div>
+
+            <div id="hydration" class="tab-pane hidden">
+                <div class="tab-pane-text">
+                    <h2>Hydro Power: Drink Water! 💧🧠</h2>
+                    <p>Your body is about 60% water, making H₂O the most important thing you put into your system! Think of water as the ultimate transportation system inside you. It carries nutrients to all your organs, helps digest your food, and washes out waste products. Water also acts like a built-in air conditioner, helping your body regulate its temperature when you sweat during exercise or when it’s hot outside.</p>
+
+                    <p>When you don't drink enough water, you become **dehydrated**. Dehydration makes you feel tired, gives you headaches, and makes it hard to concentrate in class. That fuzzy, sleepy feeling you sometimes get in the afternoon can often be solved with a big drink of water! For kids, it’s recommended to drink at least 6-8 glasses of water every day. If you are playing sports or running around a lot, you need even more.</p>
+                    
+                    <p>**How to be a Hydro Hero:**</p>
+                    <ul>
+                        <li>Always carry a reusable water bottle and sip it throughout the day.</li>
+                        <li>If plain water is boring, add slices of fruit like lemon, cucumber, or berries for a natural flavor boost.</li>
+                        <li>Avoid sugary juices and sodas, as they don't hydrate you as well and contain lots of added sugar.</li>
+                        <li>Eat foods with high water content, like watermelon, cucumbers, and strawberries—it helps!</li>
+                    </ul>
+                    <p>Make drinking water a fun habit! Set a goal to fill your bottle three times a day, and you’ll have all the Hydro Power you need to stay energized and focused!</p>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://images.stockcake.com/public/d/f/f/dffca756-1b7f-4366-8b89-4ad6f9bbf88a_large/chilled-water-glass-stockcake.jpg" 
+                         alt="Clear glass of water with ice and lemon" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe0b2/e65100?text=Image+Loading+Error'">
+                </div>
+            </div>
+
+            <div id="vitamins" class="tab-pane hidden">
+                <div class="tab-pane-text">
+                    <h2>Vitamin Superheroes 🦸‍♀️🥕</h2>
+                    <p>Vitamins and minerals are like tiny, essential workers inside your body. You only need a little bit of them, but without them, the entire system breaks down! Think of them as superheroes, each with a specific power, all working to keep you healthy, strong, and active. We get almost all of these amazing micronutrients from the foods we eat, which is why variety is so important.</p>
+
+                    <p>Here are some of the star players in your body's defense team:</p>
+                    <ul>
+                        <li>**Vitamin C (The Defender):** Found in citrus fruits, bell peppers, and strawberries. Power: Boosts your immune system, helping you fight off sickness and heal cuts faster.</li>
+                        <li>**Vitamin A (The Night Vision Hero):** Found in carrots, sweet potatoes, and leafy greens. Power: Helps you see clearly, especially in low light, and keeps your skin healthy.</li>
+                        <li>**Vitamin D (The Bone Builder):** Found in fortified milk, fatty fish, and (best of all) sunshine! Power: Helps your body absorb Calcium to build strong, dense bones and teeth.</li>
+                        <li>**Calcium (The Structural Worker):** A mineral, not a vitamin, but just as crucial! Found in dairy and dark leafy greens. Power: The main material used to build your skeleton!</li>
+                        <li>**Iron (The Energy Transporter):** Found in red meat, beans, and spinach. Power: Helps move oxygen from your lungs to the rest of your body, keeping you full of energy.</li>
+                    </ul>
+                    <p>Eating a wide variety of colorful fruits and vegetables ensures you recruit all these different superheroes into your system, giving you the best chance to stay healthy and perform at your peak every single day.</p>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://m.media-amazon.com/images/I/715x44VonTL._AC_UF1000,1000_QL80_.jpg" 
+                         alt="Colorful vegetables shaped like superheroes" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe0b2/e65100?text=Image+Loading+Error'">
+                </div>
+            </div>
+
+            <div id="waste" class="tab-pane hidden">
+                <div class="tab-pane-text">
+                    <h2>Zero Waste Heroes: Finish Your Plate! ♻️</h2>
+                    <p>Becoming a Zero Waste Hero is about being a protector of the planet and a smart eater! Did you know that a huge amount of food is thrown away every day, even when it's still good? When food ends up in the garbage, it goes to landfills and creates harmful gases that hurt the environment. By reducing food waste, you help save water, energy, and money—and you help the Earth!</p>
+
+                    <p>This is where you come in! You can make a big difference with small, simple actions at home and at school:</p>
+                    <ol>
+                        <li>**Portion Power:** Only take what you know you can eat. You can always go back for seconds if you're still hungry!</li>
+                        <li>**The Leftover Lifeline:** Don't let dinner leftovers go to waste. Turn yesterday's chicken into today's sandwich, or leftover veggies into tomorrow's soup. This is called 'upcycling' food!</li>
+                        <li>**Understanding Expiry Dates:** Learn the difference between "Sell By," "Best By," and "Use By" dates. Many foods are still perfectly safe to eat after the "Best By" date. Use your nose and eyes to check first!</li>
+                        <li>**Composting:** If you have peels, cores, or coffee grounds, try composting them! This turns food scraps into rich soil for growing new plants, completing the food cycle beautifully.</li>
+                        <li>**Smart Storage:** Teach yourself or help your parents store food properly. Keeping fruit in the fridge, or sealing bread tightly, helps it last longer.</li>
+                    </ol>
+                    <p>Every banana peel you compost or every crust you save is a win for the planet. Join the Zero Waste Heroes and show everyone how much you care about our food and our world!</p>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQriEXly4gWJztzBQIjCVoT-eLZ6jdHIr0Xcg&s" 
+                         alt="Child saving leftovers in a container for lunch" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe0b2/e65100?text=Image+Loading+Error'">
+                </div>
+            </div>
+
+            <div id="feedback" class="tab-pane hidden">
+                <div class="tab-pane-text">
+                    <h2>Feedback Form 📝</h2>
+                    <p>We want to hear from you! What do you love about NutriKids, and what can we do better? Your ideas help us make the learning adventure even cooler! Every piece of feedback helps us improve our games, lessons, and challenges. If you found a topic confusing, or if you have a great idea for a new superhero vitamin, let us know! We read every submission. Thank you for helping us grow!</p>
+                    <form class="feedback-form">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="favorite">What is your favorite part of NutriKids?</label>
+                        <textarea id="favorite" name="favorite" rows="4" required></textarea>
+                        
+                        <label for="rating">Rate our platform (1-5 stars):</label>
+                        <input type="number" id="rating" name="rating" min="1" max="5" required>
+                        
+                        <button type="submit" class="cta-button">Send Feedback</button>
+                    </form>
+                </div>
+                <div class="tab-image-container">
+                    <img src="https://degrandscotch5.weebly.com/uploads/1/0/0/2/10027446/header_images/1457063916.jpg" 
+                         alt="Image of a comment bubble or suggestion box" 
+                         class="responsive-img"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/ffe0b2/e65100?text=Image+Loading+Error'">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <main class="content-container">
+        </main>
+
+    <footer>
+        <div class="footer-content">
+            
+            <div class="footer-section">
+                <h4>🍎 NutriKids Mission</h4>
+                <p>Empowering children to make smart, balanced, and sustainable food choices through fun, interactive learning.</p>
+                <p>Teaching healthy habits for a healthy future.</p>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h4>Site Navigation</h4>
+                <ul>
+                    <li><a href="#learn" onclick="document.querySelector('.tab-button[data-tab=\'about\']').click()">Home (Tabs)</a></li>
+                    <li><a href="#learn" onclick="document.querySelector('.tab-button[data-tab=\'groups\']').click()">Food Groups Crew</a></li>
+                    <li><a href="#learn" onclick="document.querySelector('.tab-button[data-tab=\'vitamins\']').click()">Vitamin Superheroes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h4>Legal & Support</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Parent Resources</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriKids Learning Platform. All rights reserved. | Disclaimer: Content for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tabs-nav .tab-button');
+            const tabPanes = document.querySelectorAll('.tabs-content .tab-pane');
+            const initialTabButton = document.querySelector('.tab-button[data-tab="about"]');
+
+            // Function to handle tab switching
+            function switchTab(button) {
+                const targetId = button.getAttribute('data-tab');
+
+                // 2. Remove 'active' class from all buttons and hide all panes
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabPanes.forEach(pane => pane.classList.add('hidden'));
+
+                // 3. Add 'active' class to the clicked button
+                button.classList.add('active');
+
+                // 4. Show the corresponding content pane
+                const targetPane = document.getElementById(targetId);
+                if (targetPane) {
+                    targetPane.classList.remove('hidden');
+                }
+            }
+
+            // Set up click listeners for all buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    switchTab(button);
+                });
+            });
+
+            // Handle form submission (optional: prevents page reload)
+            const feedbackForm = document.querySelector('.feedback-form');
+            if (feedbackForm) {
+                feedbackForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // NOTE: In a real application, you would send this data to a server.
+                    console.log('Feedback Submitted!');
+                    alert('Thank you for your feedback! (Form submission simulated)');
+                    feedbackForm.reset();
+                    
+                    // Switch back to the 'Home' tab after submitting feedback
+                    if (initialTabButton) {
+                         switchTab(initialTabButton);
+                    }
+                });
+            }
+            
+            // Set the initial tab ('about') as active/visible on load
+            if (initialTabButton) {
+                switchTab(initialTabButton);
+            }
+        });
+    </script>
+</body>
+</html>
